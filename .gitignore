@@ -1,3 +1,6 @@
+node_modules
+.next
 .vercel
+out
 .DS_Store
 Thumbs.db
