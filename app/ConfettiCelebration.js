@@ -1,12 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Confetti from "react-confetti";
+import dynamic from "next/dynamic";
+
+// Carrega react-confetti em chunk separado, fora do bundle inicial.
+const Confetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function ConfettiCelebration() {
   const [viewport, setViewport] = useState(null);
 
   useEffect(() => {
+    // Respeita usuários que preferem menos animação: nem baixa o confete.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     const updateViewport = () => {
       setViewport({
         width: window.innerWidth,
@@ -15,7 +23,7 @@ export default function ConfettiCelebration() {
     };
 
     updateViewport();
-    window.addEventListener("resize", updateViewport);
+    window.addEventListener("resize", updateViewport, { passive: true });
     return () => window.removeEventListener("resize", updateViewport);
   }, []);
 
