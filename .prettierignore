@@ -1,0 +1,14 @@
+# Build e deploy
+.next
+out
+build
+.vercel
+
+# Dependências
+node_modules
+package-lock.json
+
+# Skills de agentes (conteúdo de terceiros)
+.agents
+.claude
+skills-lock.json
