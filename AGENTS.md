@@ -34,6 +34,15 @@ npm run format
 npm run format:check
 ```
 
+## Hook de pre-commit
+
+O **Husky** (`.husky/pre-commit`) roda o **lint-staged** a cada commit, só nos arquivos staged (configuração na chave `lint-staged` do `package.json`):
+
+- `*.{js,jsx,mjs,cjs}`: `eslint --fix --max-warnings=0` e depois `prettier --write`.
+- Demais arquivos: `prettier --write --ignore-unknown`.
+
+Erros de lint que o `--fix` não corrige (ou avisos) e arquivos que o Prettier não consegue analisar bloqueiam o commit. O hook é instalado pelo script `prepare` ao rodar `npm install`.
+
 ## Convenções e Diretrizes
 
 - **Idioma:** Todo o conteúdo visível ao usuário, metadados e textos interativos devem ser escritos em português (`pt-BR`).
