@@ -7,7 +7,7 @@ Este arquivo reúne diretrizes e informações duráveis do projeto para orienta
 Aplicação web desenvolvida em **Next.js** (App Router) com **React**, **JavaScript** (sem TypeScript) e **CSS puro** (sem Tailwind ou CSS-in-JS), com conteúdo em português do Brasil (`pt-BR`) e deploy configurado para **Vercel** (`vercel.json`).
 
 - **Código da aplicação:** diretório `app/` (`layout.js`, `page.js`, `globals.css`).
-- **Configuração:** `package.json`, `next.config.mjs` e `vercel.json`.
+- **Configuração:** `package.json`, `next.config.mjs`, `vercel.json`, `eslint.config.mjs` (ESLint) e `.prettierrc` / `.prettierignore` (Prettier).
 
 ## Comandos Úteis
 
@@ -23,6 +23,15 @@ npm run build
 
 # Iniciar servidor de produção após o build
 npm start
+
+# Rodar o ESLint (configuração em eslint.config.mjs)
+npm run lint
+
+# Formatar todos os arquivos com o Prettier
+npm run format
+
+# Verificar a formatação sem alterar arquivos
+npm run format:check
 ```
 
 ## Convenções e Diretrizes
@@ -30,4 +39,4 @@ npm start
 - **Idioma:** Todo o conteúdo visível ao usuário, metadados e textos interativos devem ser escritos em português (`pt-BR`).
 - **Simplicidade e dependências:** Evite adicionar bibliotecas externas desnecessárias; dê preferência a recursos nativos da plataforma web (como Canvas e Web Audio API) salvo solicitação contrária.
 - **Estilização:** Mantenha a estilização em CSS puro e utilize as variáveis CSS definidas em `:root` no arquivo `app/globals.css`.
-- **Verificação:** Após alterações no código, execute `npm run build` para garantir que o build do Next.js conclui sem erros.
+- **Verificação:** Após alterações no código, execute `npm run format`, `npm run lint` e `npm run build` para garantir que os arquivos estão formatados, sem erros de lint e que o build do Next.js conclui sem erros.
