@@ -1,13 +1,15 @@
 import ConfettiCelebration from "./ConfettiCelebration";
 
-export const dynamic = "force-dynamic";
+// Página estática regenerada em segundo plano (ISR) a cada 60s.
+export const revalidate = 60;
 
 async function getTotalPublishedContents() {
   try {
     const response = await fetch(
       "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new",
       {
-        cache: "no-store",
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(3000),
       }
     );
 
