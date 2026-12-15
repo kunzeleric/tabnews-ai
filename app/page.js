@@ -10,7 +10,7 @@ async function getTotalPublishedContents() {
       {
         next: { revalidate: 60 },
         signal: AbortSignal.timeout(3000),
-      }
+      },
     );
 
     if (!response.ok) {
@@ -37,16 +37,23 @@ export default async function Home() {
     <>
       <ConfettiCelebration />
       <main className="construction-main">
-        <section className="construction-card" aria-labelledby="construction-heading">
+        <section
+          className="construction-card"
+          aria-labelledby="construction-heading"
+        >
           <span className="status-badge">Página em construção</span>
           <p className="brand-title">TabNews</p>
 
           <h1 id="construction-heading" className="construction-quote">
-            Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto
+            Estamos neste exato momento reconstruindo o TabNews, um lugar na
+            internet para quem trabalha com tecnologia e precisa consumir
+            conteúdos com valor concreto
           </h1>
 
           <div className="metrics-box" aria-live="polite">
-            <span className="metrics-label">Total de conteúdos publicados no TabNews</span>
+            <span className="metrics-label">
+              Total de conteúdos publicados no TabNews
+            </span>
             <strong className="metrics-value">{formattedTotal}</strong>
           </div>
 
