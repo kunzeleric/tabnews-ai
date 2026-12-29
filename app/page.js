@@ -41,7 +41,7 @@ export default async function Home() {
           className="construction-card"
           aria-labelledby="construction-heading"
         >
-          <span className="status-badge">Página em construção</span>
+          <span className="status-badge">Página pronta</span>
           <p className="brand-title">TabNews</p>
 
           <h1 id="construction-heading" className="construction-quote">
