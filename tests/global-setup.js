@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { setTimeout as sleep } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 
 const STARTUP_TIMEOUT_MS = 60_000;
 const SHUTDOWN_TIMEOUT_MS = 5_000;
@@ -60,6 +61,12 @@ async function stopServer(server) {
 // Sobe o build de produção antes dos testes e o desliga ao final,
 // inclusive quando algum teste falha.
 export default async function setup(project) {
+  // O `next start` roda em modo de produção e não lê o .env.development.
+  // Variáveis já definidas no ambiente têm prioridade sobre as do arquivo.
+  process.loadEnvFile(
+    fileURLToPath(new URL("../.env.development", import.meta.url)),
+  );
+
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
 

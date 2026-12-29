@@ -7,6 +7,7 @@ Este arquivo reúne diretrizes e informações duráveis do projeto para orienta
 Aplicação web desenvolvida em **Next.js** (App Router) com **React**, **JavaScript** (sem TypeScript) e **CSS puro** (sem Tailwind ou CSS-in-JS), com conteúdo em português do Brasil (`pt-BR`) e deploy configurado para **Vercel** (`vercel.json`).
 
 - **Código da aplicação:** diretório `app/` (`layout.js`, `page.js`, `globals.css`).
+- **Infraestrutura:** `infra/database.js` concentra o acesso ao Postgres (driver `pg`); rotas consultam o banco por ele.
 - **Configuração:** `package.json`, `next.config.mjs`, `vercel.json`, `eslint.config.mjs` (ESLint) e `.prettierrc` / `.prettierignore` (Prettier).
 
 ## Comandos Úteis
@@ -33,13 +34,39 @@ npm run format
 # Verificar a formatação sem alterar arquivos
 npm run format:check
 
-# Gerar o build e rodar os testes (Vitest) contra o servidor de produção
+# Subir o banco, gerar o build e rodar os testes (Vitest) contra o servidor de produção
 npm test
 ```
 
+## Banco de dados local
+
+O `compose.yaml` sobe o **Postgres 19.0** no Docker, acessível só em `localhost:5432`. As credenciais ficam no `.env.development`, que é versionado: use-o só para valores de desenvolvimento local, nunca para segredos reais.
+
+```bash
+# Subir o banco e aguardar ficar pronto
+npm run service:up
+
+# Abrir o psql
+docker compose exec database sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'
+
+# Parar o banco, mantendo o container
+npm run service:stop
+
+# Parar e remover o container (os dados continuam no volume)
+npm run service:down
+```
+
+O Postgres só lê usuário, senha e nome do banco na primeira inicialização. Mudar esses valores depois exige recriar o volume com `docker compose down -v`, o que **apaga os dados**.
+
 ## Testes
 
-O `npm test` gera o build e roda o **Vitest** sobre os arquivos `tests/**/*.test.js`. O `tests/global-setup.js` sobe o `next start` em uma porta livre antes dos testes, expõe o endereço via `inject("baseUrl")` e desliga o servidor ao final, mesmo se houver falha.
+O `npm test` sobe o banco (`service:up`), gera o build e roda o **Vitest** sobre os arquivos `tests/**/*.test.js`. O `tests/global-setup.js` sobe o `next start` em uma porta livre antes dos testes, expõe o endereço via `inject("baseUrl")` e desliga o servidor ao final, mesmo se houver falha.
+
+O `global-setup.js` também carrega o `.env.development`, para que o servidor e os testes acessem o banco local. O banco continua no ar depois dos testes; o Docker precisa estar aberto.
+
+**Regra obrigatória:** toda rota precisa de um teste E2E, que faz requisições HTTP ao servidor de verdade e usa o banco de dados de verdade, sem mocks. Crie ou atualize o teste junto com a rota, em `tests/` com o mesmo caminho do endereço (ex.: `/api/v1/status` em `tests/api/v1/status.test.js`).
+
+O ESLint aplica as regras recomendadas do `@vitest/eslint-plugin` aos arquivos `tests/**/*.test.js`.
 
 ## Hook de pre-commit
 
