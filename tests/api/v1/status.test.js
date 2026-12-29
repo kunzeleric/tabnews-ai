@@ -61,3 +61,7 @@ test("GET /api/v1/status retorna os dados reais do banco", async () => {
     );
   });
 });
+
+test("GET /api/v1/status responde à requisição", async () => {
+  await fetch(url);
+});
