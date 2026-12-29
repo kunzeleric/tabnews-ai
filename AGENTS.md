@@ -32,7 +32,14 @@ npm run format
 
 # Verificar a formatação sem alterar arquivos
 npm run format:check
+
+# Gerar o build e rodar os testes (Vitest) contra o servidor de produção
+npm test
 ```
+
+## Testes
+
+O `npm test` gera o build e roda o **Vitest** sobre os arquivos `tests/**/*.test.js`. O `tests/global-setup.js` sobe o `next start` em uma porta livre antes dos testes, expõe o endereço via `inject("baseUrl")` e desliga o servidor ao final, mesmo se houver falha.
 
 ## Hook de pre-commit
 
